@@ -1,7 +1,12 @@
+"use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { FaStore } from "react-icons/fa6";
 
 const NavBar = () => {
+  const pathname = usePathname();
+  const defaultClasses = "text-gray-700  hover:text-gray-950 ";
+
   return (
     <nav className="flex items-center gap-10 border-b border-gray-200 px-5 py-3">
       <Link href="/">
@@ -9,13 +14,40 @@ const NavBar = () => {
       </Link>
       <ul className="flex gap-7">
         <li>
-          <Link href="/">Home</Link>
+          <Link href="/home">
+            <span
+              className={
+                defaultClasses +
+                (pathname === "/home" ? "text-black font-medium" : "")
+              }
+            >
+              Home
+            </span>
+          </Link>
         </li>
         <li>
-          <Link href="/products">Products</Link>
+          <Link href="/products">
+            <span
+              className={
+                defaultClasses +
+                (pathname === "/products" ? "text-black font-medium" : "")
+              }
+            >
+              Products
+            </span>
+          </Link>
         </li>
         <li>
-          <Link href="/admin">Admin</Link>
+          <Link href="/admin">
+            <span
+              className={
+                defaultClasses +
+                (pathname === "/admin" ? "text-black font-medium" : "")
+              }
+            >
+              Admin
+            </span>
+          </Link>
         </li>
       </ul>
     </nav>
