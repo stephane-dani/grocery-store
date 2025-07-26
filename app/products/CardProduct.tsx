@@ -6,11 +6,16 @@ const CardProduct = ({ product }: { product: Product }) => {
     <div className="flex h-60 w-80 border rounded-lg overflow-hidden  items-center justify-center bg-gray-50 hover:bg-gray-100">
       <div>
         <Image
+          role="img"
           className="rounded-lg"
           height={200}
           width={300}
-          alt=""
-          src={`/images/${product.name}.svg`}
+          alt={product.name}
+          src={
+            product.name
+              ? `/images/${product.name}.svg`
+              : "/images/no image.svg"
+          }
         />
       </div>
 
