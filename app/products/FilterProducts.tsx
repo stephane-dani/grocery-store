@@ -60,10 +60,26 @@ const FilterProducts = ({ categories }: Props) => {
         </PopoverTrigger>
         <PopoverContent className="w-[200px] p-0">
           <Command>
-            <CommandInput placeholder="Search framework..." />
+            <CommandInput placeholder="Search category..." />
             <CommandList>
-              <CommandEmpty>No framework found.</CommandEmpty>
+              <CommandEmpty>No category found.</CommandEmpty>
               <CommandGroup>
+                <CommandItem
+                  value="All categories"
+                  onSelect={() => {
+                    setCatName("");
+                    setOpen(false);
+                    router.push("/products");
+                  }}
+                >
+                  <CheckIcon
+                    className={cn(
+                      "mr-2 h-4 w-4",
+                      catName === "" ? "opacity-100" : "opacity-0"
+                    )}
+                  />
+                  All categories
+                </CommandItem>
                 {categories.map((category) => (
                   <CommandItem
                     key={category.id}
