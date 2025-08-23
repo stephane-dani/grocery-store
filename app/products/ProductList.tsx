@@ -1,12 +1,10 @@
+import { Item as Product } from "../generated/prisma";
 import CardProduct from "./CardProduct";
 
-import { prisma } from "@/prisma/client";
-
-const ProductList = async () => {
-  const products = await prisma.item.findMany();
+const ProductList = ({ products }: { products: Product[] }) => {
   return (
     <>
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-3 gap-4 mt-14">
         {products?.map((product) => (
           <CardProduct product={product} key={product.id} />
         ))}

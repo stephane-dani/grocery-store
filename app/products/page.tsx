@@ -1,13 +1,32 @@
+import FilterProducts from "./FilterProducts";
 import ProductList from "./ProductList";
+import { prisma } from "@/prisma/client";
 
-const ProductsPage = () => {
+type Props = {
+  searchParams: Promise<{ query: string }>;
+};
+
+const ProductsPage = async ({ searchParams }: Props) => {
+  const cat = (await searchParams).query;
+  const categories = await fetchCategories();
+  const category = categories.find((c) => c.name === cat);
+
+  const products = await fetchProducts(category?.id);
+
   return (
     <>
       <div>ProductsPage</div>
-
-      <ProductList />
+      <FilterProducts categories={categories} />
+      <ProductList products={products} />
     </>
   );
 };
 
 export default ProductsPage;
+
+const fetchProducts = async (id: number | undefined) =>
+  await prisma.item.findMany({
+    where: { categoryId: id },
+  });
+
+const fetchCategories = async () => await prisma.category.findMany();
