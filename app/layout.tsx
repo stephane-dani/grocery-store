@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import NavBar from "./NavBar";
 import QueryClientProvider from "@/QueryClientProvider";
+import CartProvider from "@/providers/CartProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,10 +31,12 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <QueryClientProvider>
-          <div className="px-10">
-            <NavBar />
-            {children}
-          </div>
+          <CartProvider>
+            <div className="px-10">
+              <NavBar />
+              {children}
+            </div>
+          </CartProvider>
         </QueryClientProvider>
       </body>
     </html>
