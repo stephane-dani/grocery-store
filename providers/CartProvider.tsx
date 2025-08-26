@@ -1,5 +1,6 @@
 "use client";
-import { Item as Product } from "@/app/generated/prisma";
+
+import { Product } from "@/app/types";
 import { createContext, PropsWithChildren, useState } from "react";
 
 type CartItem = {
@@ -12,6 +13,7 @@ type CartContextType = {
   addItem: (product: Product) => void;
   removeItem: (product: Product) => void;
   getItemCount: () => number;
+  getItems: () => CartItem[];
 };
 
 export const CartContext = createContext<CartContextType>(
@@ -57,12 +59,15 @@ const CartProvider = ({ children }: PropsWithChildren) => {
     } else
       setCartItems(cartItems.filter((item) => item.product.id !== product.id));
   };
+
   const getItemCount = () =>
     cartItems.reduce((acc, current) => acc + current.quantity, 0);
 
+  const getItems = () => cartItems;
+
   return (
     <CartContext.Provider
-      value={{ getItem, addItem, removeItem, getItemCount }}
+      value={{ getItem, addItem, removeItem, getItemCount, getItems }}
     >
       {children}
     </CartContext.Provider>
