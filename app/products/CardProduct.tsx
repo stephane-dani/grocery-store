@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { Item as Product } from "../generated/prisma";
 import Link from "next/link";
+import { Product } from "../types";
 
 const CardProduct = ({ product }: { product: Product }) => {
   return (
@@ -22,7 +22,7 @@ const CardProduct = ({ product }: { product: Product }) => {
         </div>
 
         <div className="w-full text-center ">
-          <p>{product.name} </p> <strong>${product.price.toString()}</strong>
+          <p>{product.name} </p> <strong>${product.price.toFixed(2)}</strong>
         </div>
       </div>
     </Link>

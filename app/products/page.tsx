@@ -24,9 +24,15 @@ const ProductsPage = async ({ searchParams }: Props) => {
 
 export default ProductsPage;
 
-const fetchProducts = async (id: number | undefined) =>
-  await prisma.item.findMany({
+const fetchProducts = async (id: number | undefined) => {
+  const products = await prisma.item.findMany({
     where: { categoryId: id },
   });
+
+  return products.map((product) => ({
+    ...product,
+    price: product.price.toNumber(),
+  }));
+};
 
 const fetchCategories = async () => await prisma.category.findMany();

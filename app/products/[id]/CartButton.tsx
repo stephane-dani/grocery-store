@@ -1,5 +1,6 @@
 "use client";
-import { Item as Product } from "@/app/generated/prisma";
+
+import { Product } from "@/app/types";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/hooks/useCart";
 import React from "react";

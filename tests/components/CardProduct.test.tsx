@@ -1,5 +1,4 @@
 import CardProduct from "@/app/products/CardProduct";
-import { Prisma } from "@/app/generated/prisma";
 
 import { render, screen } from "@testing-library/react";
 
@@ -7,7 +6,7 @@ describe("CardProduct", () => {
   const product = {
     id: 1,
     name: "bananas",
-    price: new Prisma.Decimal(9.99),
+    price: 9.99,
     quantity: 12,
     categoryId: 1,
   };

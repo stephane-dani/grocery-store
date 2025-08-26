@@ -1,4 +1,4 @@
-import { Item as Product } from "../generated/prisma";
+import { Product } from "../types";
 import CardProduct from "./CardProduct";
 
 const ProductList = ({ products }: { products: Product[] }) => {
