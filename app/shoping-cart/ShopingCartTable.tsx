@@ -2,8 +2,8 @@
 import {
   Table,
   TableBody,
-  TableCaption,
   TableCell,
+  TableFooter,
   TableHead,
   TableHeader,
   TableRow,
@@ -22,36 +22,38 @@ const ShopingCartTable = () => {
 
   return (
     <Table>
-      <TableCaption>
-        <p>
-          total price of all items:{" "}
-          <strong>{totalPriceOfAllItems.toFixed(2)}$</strong>
-        </p>
-      </TableCaption>
       <TableHeader>
         <TableRow>
           <TableHead>Name</TableHead>
-          <TableHead>Price</TableHead>
+          <TableHead>Price by item</TableHead>
           <TableHead>
             <strong className="ml-7">Quantity</strong>
           </TableHead>
-          <TableHead>Total Price</TableHead>
+          <TableHead className="text-right">Total</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {items.map((item) => (
           <TableRow key={item.product.id}>
             <TableCell className="font-medium">{item.product.name}</TableCell>
-            <TableCell>{item.product.price} $</TableCell>
+            <TableCell>${item.product.price}</TableCell>
             <TableCell>
               <CartButton product={item.product} />
             </TableCell>
-            <TableCell>
-              {(item.product.price * item.quantity).toFixed(2)} $
+            <TableCell className="text-right">
+              ${(item.product.price * item.quantity).toFixed(2)}
             </TableCell>
           </TableRow>
         ))}
       </TableBody>
+      <TableFooter>
+        <TableRow>
+          <TableCell colSpan={3}>Total</TableCell>
+          <TableCell className="text-right">
+            ${totalPriceOfAllItems.toFixed(2)}
+          </TableCell>
+        </TableRow>
+      </TableFooter>
     </Table>
   );
 };
